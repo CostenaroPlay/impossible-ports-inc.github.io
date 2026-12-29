@@ -1,29 +1,31 @@
 ---
 title: "Sonic Adventure"
-description: "Sonic Adventure on Saturn, with seven action stages and Chao transfers to and from Dreamcast."
-updated: 2026-12-27
+description: "Sonic takes on Egg Hornet, Knuckles, Chaos 4 and E-102 Gamma in four new fights on Saturn."
+updated: 2026-12-29
 game: "Sonic Adventure (Sega, 1998)"
 platform: "Dreamcast"
 target: saturn
 authors: [naisan]
 stage: "upcoming"
-status: "In development. Seven of Sonic's ten action stages, both acts of Sky Chase and the Chaos 0 boss fight are playable."
+status: "In development. Seven of Sonic's ten action stages, both acts of Sky Chase and five of his seven fights are playable. The port includes 13 real-time cutscenes."
 youtube:
+  - url: https://www.youtube.com/watch?v=zgPnGy-lL30
+    title: "# Sonic Adventure no Sega Saturn – Update #16 | Novos chefes, cutscenes e otimizações!"
+    channel: "Nai Adventure"
   - url: https://www.youtube.com/watch?v=8MBuMRjPZTE
     title: "# Sonic Adventure no Sega Saturn – Update #15 | Chaos 0 e novas otimizações!"
     channel: "Nai Adventure"
   - url: https://www.youtube.com/watch?v=RVzqgcfO4rY
     title: "Sonic Adventure no Sega Saturn – Update #14 | Chao Garden, VMU e Dreamcast"
     channel: "Nai Adventure"
-  - url: https://www.youtube.com/watch?v=-X2jKlfZD3M
-    title: "# Sonic Adventure no Sega Saturn – Update #12 | Red Mountain, novos personagens e cutscenes!"
-    channel: "Nai Adventure"
 image: /images/ports/sonic-adventure-saturn.jpg
 imageCredit:
   name: "Nai Adventure"
-  url: "https://www.youtube.com/watch?v=8MBuMRjPZTE"
+  url: "https://www.youtube.com/watch?v=zgPnGy-lL30"
 ---
 
-The Chaos 0 battle in Station Square includes the real-time cutscenes introducing the boss and showing his escape down a storm drain. The Saturn's VDP2 helps draw the streets and sidewalks.
+After bringing the Chaos 0 fight to Saturn, NaiSan added four more battles and the cutscenes that follow them, including the moment Amy steps in to protect Gamma on the Egg Carrier. Chaos 6 and Egg Viper are the two fights still to come.
+
+During the Chaos 4 fight, the Saturn's VDP2 draws the water as the lily pads sink under Sonic. Update #16 also reduces texture distortion on surfaces close to the camera and improves performance on Red Mountain's lava crossing.
 
 All three Chao Gardens are playable. A VMU emulator runs Chao Adventure on the Saturn, and a save converter lets players move Chao in both directions between the Saturn and the Japanese Dreamcast version.
