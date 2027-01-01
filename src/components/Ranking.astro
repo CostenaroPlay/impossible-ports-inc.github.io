@@ -1,11 +1,12 @@
 ---
 import type { getRanking } from '../lib';
 
-/** The leaderboard table, or the first part of it. */
+/** The leaderboard table, or the first part of it. Sorting it only moves the rows that are there. */
 interface Props {
   consoles: Awaited<ReturnType<typeof getRanking>>;
 }
 const { consoles } = Astro.props;
+const columns = ['Console', 'Ports', 'Emulators', 'Emulated', 'Total'];
 const most = consoles[0]?.total ?? 1;
 ---
 
@@ -17,11 +18,13 @@ const most = consoles[0]?.total ?? 1;
   <thead>
     <tr>
       <th scope="col">#</th>
-      <th scope="col">Console</th>
-      <th scope="col" class="number">Ports</th>
-      <th scope="col" class="number">Emulators</th>
-      <th scope="col" class="number">Emulated</th>
-      <th scope="col" class="number">Total</th>
+      {
+        columns.map((name, i) => (
+          <th scope="col" class:list={{ number: i }}>
+            <button type="button" disabled>{name}</button>
+          </th>
+        ))
+      }
     </tr>
   </thead>
   <tbody>
@@ -30,7 +33,7 @@ const most = consoles[0]?.total ?? 1;
         <tr>
           <td class="rank">{rank}</td>
           <th scope="row">
-            {name}
+            <span class="name">{name}</span>
             <span class="bars" style={`width: ${(100 * total) / most}%`}>
               <span class="ports" style={`flex: ${ports}`} />
               <span class="emulators" style={`flex: ${emulators}`} />
@@ -47,6 +50,32 @@ const most = consoles[0]?.total ?? 1;
   </tbody>
 </table>
 
+<script>
+  import { nextOrder, sortRows, type Order } from '../sort';
+
+  for (const table of document.querySelectorAll<HTMLTableElement>('.board')) {
+    const body = table.tBodies[0];
+    // The page is built in the default order.
+    const rows = [...body.rows];
+    const heads = [...table.tHead!.rows[0].cells];
+    for (const head of heads) {
+      const button = head.querySelector('button');
+      if (!button) continue;
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        const order = nextOrder((head.getAttribute('aria-sort') ?? undefined) as Order);
+        for (const other of heads) other.removeAttribute('aria-sort');
+        if (order) head.setAttribute('aria-sort', order);
+        const value = ({ cells }: HTMLTableRowElement) => {
+          const cell = cells[head.cellIndex];
+          return (cell.querySelector('.name') ?? cell).textContent!.trim();
+        };
+        body.append(...sortRows(rows, value, order));
+      });
+    }
+  }
+</script>
+
 <style>
   table {
     width: 100%;
@@ -60,6 +89,37 @@ const most = consoles[0]?.total ?? 1;
     color: var(--orange);
     font-size: 0.8rem;
     font-weight: bold;
+  }
+  .board button {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+  }
+  .board button:enabled {
+    cursor: pointer;
+  }
+  .board button:enabled:hover,
+  .board [aria-sort] button {
+    color: var(--white);
+  }
+  .board button:enabled::after {
+    content: '\2195';
+    display: inline-block;
+    width: 1em;
+    text-align: right;
+    opacity: 0.6;
+  }
+  .board [aria-sort] button::after {
+    opacity: 1;
+  }
+  .board [aria-sort='ascending'] button::after {
+    content: '\2191';
+  }
+  .board [aria-sort='descending'] button::after {
+    content: '\2193';
   }
   .board tr > * {
     padding: 0.5rem;
