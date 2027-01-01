@@ -131,6 +131,18 @@ const project = {
   image: z.string().optional(),
   /** Who made the image, and the page it comes from. */
   imageCredit: z.object({ name: z.string(), url: z.url() }).optional(),
+  /** What newer releases brought since it was listed, shown as a notice on its page. */
+  updates: z
+    .array(
+      z.object({
+        date: z.coerce.date(),
+        version: z.string(),
+        text: z.string(),
+        /** Its release notes. */
+        url: z.url().optional(),
+      }),
+    )
+    .default([]),
 };
 
 const ports = defineCollection({

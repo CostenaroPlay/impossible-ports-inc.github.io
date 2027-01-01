@@ -90,6 +90,16 @@ updated: 2007-01-01
 updatedIn: year            # or month
 ```
 
+When something that is listed gets a newer release, change `updated`, `status` and whatever the text no longer has right, and add a notice. It stays on the page; the newest is shown first:
+
+```yaml
+updates:
+  - date: 2026-12-31
+    version: v0.2.0
+    text: What the release brought, in a sentence or two.
+    url: https://github.com/someone/my-port/releases/tag/v0.2.0 # optional, its release notes
+```
+
 ## Add an author
 
 People and teams are in `src/content/authors/`; the file name is what `authors` refers to, and becomes the URL. Everything else on their page follows from the other files: what they made, who they work with, their consoles, and the members of a team.
