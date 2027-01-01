@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rank, score } from '../src/leaderboard.ts';
+import { rank, rankApart, score } from '../src/leaderboard.ts';
 import { byLoader } from '../src/loaders.ts';
 
 const item = (collection: string, target: string, stage = 'released', alsoOn: string[] = []) => ({
@@ -49,5 +49,14 @@ test('ranks by total, then by ports, and shares the rank on a full tie', () => {
   assert.deepEqual(
     ranked.map((r) => [r.rank, r.target]),
     [[1, 'f'], [2, 'b'], [3, 'a'], [4, 'c'], [4, 'd'], [6, 'e']],
+  );
+});
+
+test('ranks FPGA consoles among themselves, after the others', () => {
+  const of = (target: string, released: number) => ({ target, released, upcoming: 0, emulators: 0, emulated: 0 });
+  const ranked = rankApart([of('mister', 9), of('saturn', 2), of('m64', 1), of('dreamcast', 3)], new Set(['mister', 'm64']));
+  assert.deepEqual(
+    ranked.map((r) => [r.rank, r.target, r.fpga]),
+    [[1, 'dreamcast', false], [2, 'saturn', false], [1, 'mister', true], [2, 'm64', true]],
   );
 });

@@ -8,7 +8,11 @@ import { byLoader } from '../loaders';
 
 const consoles = await getConsoleNames();
 const ranked = await getRanking();
-const byName = [...ranked].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+const groups = [
+  { label: 'Consoles', consoles: ranked.filter(({ fpga }) => !fpga) },
+  { label: 'FPGA consoles', consoles: ranked.filter(({ fpga }) => fpga) },
+];
+const byName = (consoles: typeof ranked) => [...consoles].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
 const rows = [
   ['ports', 'Ports'],
   ['released', 'Released ports'],
@@ -34,8 +38,12 @@ const sides = [first, second];
       {
         sides.map((side, i) => (
           <select name={'ab'[i]} aria-label={i ? 'Second console' : 'First console'} style={`order: ${i * 2}`} disabled>
-            {byName.map(({ target, name }) => (
-              <option value={target} selected={target === side.target}>{name}</option>
+            {groups.map(({ label, consoles }) => (
+              <optgroup label={label}>
+                {byName(consoles).map(({ target, name }) => (
+                  <option value={target} selected={target === side.target}>{name}</option>
+                ))}
+              </optgroup>
             ))}
           </select>
         ))
@@ -62,7 +70,17 @@ const sides = [first, second];
 
   <section>
     <Heading level={2} text="Leaderboard" />
-    <Ranking consoles={ranked} />
+    <Ranking consoles={groups[0].consoles} />
+  </section>
+
+  <section>
+    <Heading level={2} text="FPGA leaderboard" />
+    <p class="section-sub">Consoles that rebuild others in hardware, so they have a contest of their own</p>
+    <Ranking consoles={groups[1].consoles} />
+  </section>
+
+  <section>
+    <Heading level={2} text="How it counts" />
     <p class="muted small">Same total: more ports wins. Emulated ports are those shown to run under an emulator listed for the console; pure FPGA cores rebuild the console itself, so they are taken to run every released port. {byLoader(loaders).map(({ name, console, via, url }) => <Fragment>{consoles[console]} releases also count for {name}, which can run them via <a href={url}>{via}</a>. They have not all been tried there. </Fragment>)}Homebrew and independent releases are in the <a href="/catalogue/">catalogue</a>, but do not score: they were made for the console. It only counts what is listed here, so a missing port is a missing point. <a href={LINKS.discord}>Tell us on Discord</a>, or <a href={LINKS.repo}>open a Pull Request</a>.</p>
   </section>
 </Base>

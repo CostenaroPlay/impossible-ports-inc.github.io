@@ -24,9 +24,9 @@ const consoles = (await getConsoles())
       community && [community.name, community.url],
     ].filter((link) => Array.isArray(link));
     const rank = ranking.find(({ target }) => target === id)?.rank;
-    // Against the best one, or the second best if it is the best.
-    const rival = ranking.find(({ target }) => target !== id);
-    return { id, name: data.name, latest: mine.find(({ data }) => data.stage === 'released') ?? mine[0], links, rank, rival };
+    // Against the best one of its kind, or the second best if it is the best.
+    const rival = ranking.find(({ target, fpga }) => target !== id && fpga === data.fpga);
+    return { id, name: data.name, fpga: data.fpga, latest: mine.find(({ data }) => data.stage === 'released') ?? mine[0], links, rank, rival };
   })
   .filter(({ latest }) => latest);
 ---
@@ -35,13 +35,13 @@ const consoles = (await getConsoles())
   <Heading level={2} text="Console of the moment" />
   <div id="moment">
     {
-      consoles.map(({ id, name, latest, links, rank, rival }, i) => (
+      consoles.map(({ id, name, fpga, latest, links, rank, rival }, i) => (
         <div class="banner" hidden={i > 0}>
           {latest.data.image && <img src={latest.data.image} alt="" loading="lazy" />}
           <div>
             <strong>{name}</strong>
             <p>
-              {rank && <>Number {rank} on the <a href="/leaderboard/">leaderboard</a>. </>}Latest:{' '}
+              {rank && <>Number {rank} on the <a href={fpga ? '/leaderboard/#fpga-leaderboard' : '/leaderboard/'}>{fpga && 'FPGA '}leaderboard</a>. </>}Latest:{' '}
               <a href={`/${latest.collection}/${latest.id}/`}>{latest.data.title}</a>
             </p>
             <p class="links">

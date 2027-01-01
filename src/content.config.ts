@@ -20,6 +20,8 @@ const consoles = defineCollection({
     name: z.string(),
     /** Other names that emulators have for it, or for the models that share its ports. */
     aka: z.array(z.string()).default([]),
+    /** Is it built around an FPGA, which becomes other consoles? These have a leaderboard of their own. */
+    fpga: z.boolean().default(false),
     /** Place in lists, lowest first. */
     order: z.number(),
     /** Another console whose releases it runs too, and the program that makes it so. Each counts for it. */

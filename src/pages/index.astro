@@ -6,7 +6,7 @@ import Logo from '../components/Logo.astro';
 import NewsCard from '../components/NewsCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Ranking from '../components/Ranking.astro';
-import { HOME_NEWS_COUNT, HOME_RANKING_COUNT, HOME_RELEASED_COUNT, HOME_UPCOMING_COUNT, LINKS, SITE_DESCRIPTION, SITE_TAGLINE } from '../consts';
+import { HOME_FPGA_RANKING_COUNT, HOME_NEWS_COUNT, HOME_RANKING_COUNT, HOME_RELEASED_COUNT, HOME_UPCOMING_COUNT, LINKS, SITE_DESCRIPTION, SITE_TAGLINE } from '../consts';
 import { getCommunities, getConsoles, getNews, getProjects, getRanking, hosts } from '../lib';
 import { KINDS } from '../kinds';
 import { amounts } from '../tally';
@@ -87,7 +87,11 @@ const parts = (some: typeof projects) =>
   </section>
   <section>
     <Heading level={2} text="Leaderboard" />
-    <Ranking consoles={ranking.slice(0, HOME_RANKING_COUNT)} />
+    <Ranking consoles={ranking.filter(({ fpga }) => !fpga).slice(0, HOME_RANKING_COUNT)} />
+  </section>
+  <section>
+    <Heading level={2} text="FPGA leaderboard" />
+    <Ranking consoles={ranking.filter(({ fpga }) => fpga).slice(0, HOME_FPGA_RANKING_COUNT)} />
     <p><a href="/leaderboard/">All {ranking.length} consoles, and head to head &raquo;</a></p>
   </section>
   <section>
