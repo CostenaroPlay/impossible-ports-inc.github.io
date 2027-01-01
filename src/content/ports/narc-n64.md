@@ -10,6 +10,14 @@ stage: upcoming
 status: "Work in progress"
 basedOn: "Arcade 64 Game Builder and libdragon"
 ownFiles: true
+youtube:
+  - url: "https://www.youtube.com/watch?v=Bpx2P9RR2QM"
+    title: "NARC Arcade on Nintendo 64: The Controversial 1988 Classic at 60Hz"
+    channel: "N64GameBuilder"
+image: /images/ports/narc-n64.jpg
+imageCredit:
+  name: "N64GameBuilder"
+  url: "https://www.youtube.com/watch?v=Bpx2P9RR2QM"
 ---
 
 The 1988 arcade game has been shown running on the N64. N64GameBuilder makes it with their own Arcade 64 Game Builder and libdragon, and says all of the code is original. It uses arcade ROM dumps supplied by the user. No code or build is public.
