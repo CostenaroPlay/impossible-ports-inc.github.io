@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { KINDS } from './kinds';
-import { rank, score } from './leaderboard';
+import { rankApart, score } from './leaderboard';
 
 /** Anything in the catalogue. */
 export type Project = CollectionEntry<'ports' | 'emulators' | 'homebrew' | 'independent'>;
@@ -186,9 +186,10 @@ export const entryOf = (project: Project) => ({
   platforms: origins(project),
 });
 
-/** The consoles by how many ports and emulators they run, best first. The rest was made for them anyway. */
+/** The consoles by how many ports and emulators they run, best first, and then the FPGA ones. The rest was made for them anyway. */
 export const getRanking = async () => {
   const names = await getConsoleNames();
   const scoring = [...(await getPorts()), ...(await getEmulators())];
-  return rank(score(scoring, await getEmulations(), hosts)).map((r) => ({ ...r, name: names[r.target] }));
+  const fpga = new Set((await getConsoles()).filter(({ data }) => data.fpga).map(({ id }) => id));
+  return rankApart(score(scoring, await getEmulations(), hosts), fpga).map((r) => ({ ...r, name: names[r.target] }));
 };

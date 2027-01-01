@@ -152,7 +152,7 @@ What people find there.
 
 A `chat` link to its Discord server is optional. A project with a community of its own, like DreamShell, names it with `community: dc-swat`; it is then shown before the one of the console.
 
-The leaderboard counts by itself. A console gets a point for each port and emulator that runs on it, and for each port that its emulators play.
+The leaderboard counts by itself. A console gets a point for each port and emulator that runs on it, and for each port that its emulators play. Consoles with `fpga: true`, like MiSTer, have a leaderboard of their own.
 
 ## Images
 

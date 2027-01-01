@@ -7,6 +7,7 @@ export const HOME_NEWS_COUNT = 3;
 export const HOME_RELEASED_COUNT = 11;
 export const HOME_UPCOMING_COUNT = 8;
 export const HOME_RANKING_COUNT = 10;
+export const HOME_FPGA_RANKING_COUNT = 3;
 
 export const LINKS = {
   discord: 'https://discord.gg/q4VMkcNJ39',

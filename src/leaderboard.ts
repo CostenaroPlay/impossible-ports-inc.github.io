@@ -50,6 +50,10 @@ export function score<T extends Counted>(
   return [...scores.values()];
 }
 
+/** FPGA consoles run what was made for others, so they are ranked among themselves, after the rest. */
+export const rankApart = (scores: Score[], fpga: Set<string>) =>
+  [false, true].flatMap((is) => rank(scores.filter(({ target }) => fpga.has(target) === is)).map((r) => ({ ...r, fpga: is })));
+
 /** Most ports and emulators first. More ports breaks a tie; a full tie shares the rank. */
 export function rank(scores: Score[]): Ranked[] {
   const sorted = scores
