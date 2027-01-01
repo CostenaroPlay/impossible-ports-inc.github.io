@@ -1,9 +1,9 @@
 ---
 title: "Donkey Kong Country: Blast Processing Edition"
-description: "Rare's SNES platformer on the Mega Drive, up to its first boss."
+description: "Rare's Super Nintendo platformer on the Mega Drive, up to its first boss."
 updated: 2026-12-13
 game: "Donkey Kong Country"
-platform: "SNES"
+platform: "Super Nintendo"
 target: megadrive
 authors: [costenaro-play]
 stage: upcoming
@@ -27,4 +27,4 @@ imageCredit:
 
 A personal, non-commercial study project that explores what the Mega Drive can do. It has been shown running on real hardware, a Sega CDX. Progress so far includes several stages, among them the underwater one, the barrel cannons, and Very Gnawty's Lair with its boss.
 
-[Yoshifanatic's disassembly](https://github.com/Yoshifanatic1/Donkey-Kong-Country-1-Disassembly) of the SNES game served as a reference. Work continues, with the audio among the parts still to improve.
+[Yoshifanatic's disassembly](https://github.com/Yoshifanatic1/Donkey-Kong-Country-1-Disassembly) of the Super Nintendo game served as a reference. Work continues, with the audio among the parts still to improve.
